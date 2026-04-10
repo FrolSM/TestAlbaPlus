@@ -1,3 +1,9 @@
 from django.shortcuts import render
 
-# Create your views here.
+
+def material_accept_page(request):
+    """
+    Отображает страницу приема материала.
+    Пока без логики — только интерфейс.
+    """
+    return render(request, 'warehouse/accept.html')

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Прием материала</title>
+</head>
+<body>
+
+<h2>Склад — Принять материал</h2>
+
+<!-- 🔍 Поиск -->
+<div>
+    <input type="text" id="barcode" placeholder="Введите штрих-код">
+    <button onclick="searchMaterial()">Поиск</button>
+    <span id="search-status"></span>
+</div>
+
+<hr>
+
+<!-- 📦 Форма -->
+<div>
+    <label>Наименование:</label>
+    <select id="name">
+        <option value="">-- выбрать --</option>
+        <option value="Kama Project 630/270">Kama Project 630/270</option>
+        <option value="Kama Project 620/270">Kama Project 620/270</option>
+    </select>
+
+    <br><br>
+
+    <label>Ширина (мм):</label>
+    <input type="number" id="width">
+
+    <br><br>
+
+    <label>Вес (кг)*:</label>
+    <input type="number" id="weight">
+
+    <br><br>
+
+    <button onclick="acceptMaterial()">Принять</button>
+    <span id="accept-status"></span>
+</div>
+
+</body>
+</html>
