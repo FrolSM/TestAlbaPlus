@@ -13,7 +13,7 @@ async function searchMaterial() {
     status.innerText = "Поиск...";
 
     try {
-        const response = await fetch(`/warehouse/api/search/?barcode=${barcode}`);
+        const response = await fetch(`/warehouse/api/search/?barcode=${encodeURIComponent(barcode)}`);
         const data = await response.json();
 
         if (!data.found) {
@@ -133,4 +133,4 @@ function getCSRFToken() {
         .split("; ")
         .find(row => row.startsWith("csrftoken="))
         ?.split("=")[1];
-
+}

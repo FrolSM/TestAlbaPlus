@@ -76,13 +76,15 @@ def accept_material(request):
             "message": "missing fields"
         }, status=400)
 
-    try:
-        material = Material.objects.get(barcode=barcode)
-    except Material.DoesNotExist:
-        return JsonResponse({
-            "status": "error",
-            "message": "not found"
-        }, status=404)
+    material, created = Material.objects.get_or_create(
+        barcode=barcode,
+        defaults={
+            "name": name,
+            "width": width,
+            "weight": weight,
+            "is_accepted": False
+        }
+    )
 
     # ⚠ уже принят
     if material.is_accepted:
@@ -90,7 +92,6 @@ def accept_material(request):
             "status": "already accepted"
         })
 
-    # 🟢 фиксируем прием
     material.name = name
     material.width = width
     material.weight = weight
@@ -98,5 +99,6 @@ def accept_material(request):
     material.save()
 
     return JsonResponse({
-        "status": "accepted"
+        "status": "accepted",
+        "created": created
     })
