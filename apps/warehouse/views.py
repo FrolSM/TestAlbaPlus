@@ -18,7 +18,7 @@ def search_material(request):
     API: поиск материала по штрих-коду.
     """
 
-    barcode = request.GET.get("barcode")
+    barcode = request.GET.get("barcode") # берём barcode из URL (?barcode=123)
 
     if not barcode:
         return JsonResponse({
@@ -30,7 +30,7 @@ def search_material(request):
         material = Material.objects.get(barcode=barcode)
 
         return JsonResponse({
-            "found": True,
+            "found": True, #статус нахождения
             "name": material.name,
             "width": material.width,
             "weight": material.weight,

@@ -124,6 +124,7 @@ async function acceptMaterial() {
         }
 
     } catch (e) {
+        console.error(e); // 👈 обязательно
         status.innerText = "Ошибка сохранения";
     }
 }
